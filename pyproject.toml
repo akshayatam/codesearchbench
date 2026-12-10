@@ -7,7 +7,9 @@ authors = [
     { name = "Akshay Atam", email = "akshay.atam@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "qdrant-client>=1.20,<1.21",
+]
 
 [project.scripts]
 codesearchbench = "codesearchbench:main"
