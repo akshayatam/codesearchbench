@@ -1,6 +1,7 @@
 """Command-line entry point for CodeSearchBench."""
 
 import argparse
+import math
 
 from qdrant_client import QdrantClient
 
@@ -22,6 +23,9 @@ from codesearchbench.indexing.lexical import (
 )
 from codesearchbench.retrieval.dense import (
     search as dense_search,
+)
+from codesearchbench.retrieval.hybrid import (
+    search as hybrid_search,
 )
 from codesearchbench.retrieval.lexical import search
 
@@ -74,6 +78,23 @@ def main() -> None:
         "--device", choices=["auto", "cpu", "mps"], default="auto"
     )
     dense_search_parser.add_argument("--model-revision", required=True)
+
+    hybrid_parser = commands.add_parser("search-hybrid")
+    hybrid_parser.add_argument("query")
+    hybrid_parser.add_argument("--limit", type=int, default=10)
+    hybrid_parser.add_argument("--candidates", type=int, default=50)
+    hybrid_parser.add_argument("--rrf-k", type=int, default=60)
+    hybrid_parser.add_argument("--lexical-weight", type=float, default=1.0)
+    hybrid_parser.add_argument("--dense-weight", type=float, default=1.0)
+    hybrid_parser.add_argument(
+        "--device",
+        choices=["auto", "cpu", "mps"],
+        default="auto",
+    )
+    hybrid_parser.add_argument(
+        "--model-revision",
+        required=True,
+    )
 
     args = parser.parse_args()
     client = QdrantClient(url=args.url, timeout=60)
@@ -166,6 +187,58 @@ def main() -> None:
                 f"{result.source_id} "
                 f"{result.title!r} "
                 f"score={result.score:.4f}"
+            )
+
+    elif args.command == "search-hybrid":
+        if args.limit <= 0:
+            parser.error("--limit must be positive")
+
+        if args.candidates < args.limit:
+            parser.error("--candidates must be at least --limit")
+
+        if args.rrf_k <= 0:
+            parser.error("--rrf-k must be positive")
+
+        if (
+            not math.isfinite(args.lexical_weight)
+            or not math.isfinite(args.dense_weight)
+            or args.lexical_weight < 0
+            or args.dense_weight < 0
+            or args.lexical_weight + args.dense_weight <= 0
+        ):
+            parser.error("Weights must be finite, non-negative, and not both zero")
+
+        embedder = JinaCodeEmbedder.load(
+            device=args.device,
+            revision=args.model_revision,
+        )
+
+        response = hybrid_search(
+            client,
+            embedder,
+            args.query,
+            limit=args.limit,
+            candidate_limit=args.candidates,
+            rrf_k=args.rrf_k,
+            lexical_weight=args.lexical_weight,
+            dense_weight=args.dense_weight,
+        )
+
+        for result in response.results:
+            lexical_rank = (
+                str(result.lexical_rank) if result.lexical_rank is not None else "-"
+            )
+            dense_rank = (
+                str(result.dense_rank) if result.dense_rank is not None else "-"
+            )
+
+            print(
+                f"{result.rank:>2}. "
+                f"{result.source_id} "
+                f"{result.title!r} "
+                f"rrf={result.score:.6f} "
+                f"bm25_rank={lexical_rank} "
+                f"dense_rank={dense_rank}"
             )
 
 

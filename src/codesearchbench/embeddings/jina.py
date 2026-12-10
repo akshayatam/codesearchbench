@@ -35,7 +35,7 @@ class JinaCodeEmbedder:
 
         model.max_seq_length = MAX_SEQUENCE_LENGTH
 
-        dimension = model.get_sentence_embedding_dimension()
+        dimension = model.get_embedding_dimension()
         if dimension is None or dimension <= 0:
             raise RuntimeError("Invalid embedding dimension")
 
