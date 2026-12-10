@@ -43,7 +43,7 @@ datasets/processed/coir-python-codeonly-v2-10k/
 
 Each contains `corpus.jsonl`, `queries.jsonl`, `qrels.jsonl`, and a manifest. These directories are **generated and Git-ignored**, so cloning the repository alone does not provide the corpus. Follow the ingest procedure documented in [DATASET.md](DATASET.md) to recreate the original inverted CodeSearchNet subset (10,000 documents, 200 queries, seed 42), followed by the v2 transformation procedure in [code-only-ablation.md](code-only-ablation.md). The implementation modules are `src/codesearchbench/data/ingest.py` and `src/codesearchbench/data/build_code_only.py`.
 
-> The exact invocation of the ingestion and transformation CLIs should be taken from those checked-in guides or each module's `--help`. Do not assume that a module's import name alone establishes its command-line interface.
+**Reconstruction gap to verify:** the source files uploaded for this report do not include the exact `ingest.py` and `build_code_only.py` CLI signatures. Inspect those modules in the cloned checkout and confirm their usage before publishing a claim of one-command reproduction. The pinned source revision, seed, input/output corpus hashes, and transformation audit above provide checks for whether the reconstructed dataset matches the reference. Do not substitute a different CoIR release if the hashes differ.
 
 Verify the SHA-256 fingerprints with the local manifests. The reference experiment hashes are:
 

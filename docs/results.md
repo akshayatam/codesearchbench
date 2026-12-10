@@ -2,6 +2,8 @@
 
 ## Scope
 
+This report describes measurements from the completed CodeSearchBench experiments, rather than a proposed search product. Unless labeled exploratory, configuration choices were fixed before the code-only comparison.
+
 CodeSearchBench evaluates text-to-code retrieval over a **custom inverted subset of CoIR CodeSearchNet Python**. The benchmark contains **10,000 code documents**, **200 natural-language queries**, and **one known relevant document per query**. It is **not** an official CoIR leaderboard result. The query/document direction was inverted from the source data, so its scores must not be compared directly with standard CodeSearchNet or CoIR results.
 
 Two conditions share the same queries, relevance judgments, embedding model, candidate depth, and fusion configuration:
