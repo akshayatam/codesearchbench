@@ -1,0 +1,8 @@
+- Qdrant version: 1.20.3.
+- Collection: codesearchbench_lexical.
+- Indexed corpus: 10,000 Python functions.
+- Two BM25 indexes: word and code.
+- Source IDs preserved in payload; UUIDv5 used for Qdrant point IDs.
+- Full Python implementations, including docstrings, are indexed.
+- No dense embeddings or hybrid retrieval yet.
+- BM25 scores are not directly comparable between tokenizer configurations.
