@@ -8,6 +8,8 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "datasets>=5.2.0",
+    "huggingface-hub>=2.6.0",
     "qdrant-client>=1.20,<1.21",
 ]
 
