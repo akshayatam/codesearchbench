@@ -8,13 +8,20 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
-    "datasets>=5.2.0",
-    "huggingface-hub>=2.6.0",
+    "datasets==4.3.0",
+    "huggingface-hub>=0.34,<1",
     "qdrant-client>=1.20,<1.21",
 ]
 
 [project.scripts]
 codesearchbench = "codesearchbench.cli:main"
+
+[project.optional-dependencies]
+dense = [
+    "sentence-transformers>=5,<6",
+    "torch>=2.5,<3",
+    "transformers>=4.44,<5",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
