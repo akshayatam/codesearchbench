@@ -97,3 +97,20 @@ def test_fused_rankings_can_be_serialized():
     assert serialized[0]["source_id"] == "q1"
     assert serialized[0]["rank"] == 1
     assert serialized[0]["score"] == pytest.approx(2 / 61)
+
+
+def test_dense_retrieve_uses_custom_collection():
+    client = Mock()
+    client.query_points.return_value = SimpleNamespace(points=[])
+
+    dense_retrieve(
+        client,
+        [0.1, 0.2, 0.3],
+        limit=10,
+        collection_name="codesearchbench_dense_codeonly",
+    )
+
+    assert (
+        client.query_points.call_args.kwargs["collection_name"]
+        == "codesearchbench_dense_codeonly"
+    )

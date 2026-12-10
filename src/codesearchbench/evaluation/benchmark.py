@@ -65,9 +65,15 @@ def verify_dataset(root: Path) -> dict:
     return manifest
 
 
-def validate_collections(client: QdrantClient, expected: int) -> None:
+def validate_collections(
+    client: QdrantClient,
+    expected: int,
+    *,
+    lexical_collection: str = LEXICAL_COLLECTION,
+    dense_collection: str = DENSE_COLLECTION,
+) -> None:
     """Require both previously indexed collections."""
-    for collection in (LEXICAL_COLLECTION, DENSE_COLLECTION):
+    for collection in (lexical_collection, dense_collection):
         info = client.get_collection(collection)
 
         if info.points_count != expected:
@@ -84,10 +90,11 @@ def dense_retrieve(
     vector: list[float],
     *,
     limit: int,
+    collection_name: str = DENSE_COLLECTION,
 ) -> list[SearchResult]:
     """Search the existing Jina vector index."""
     response = client.query_points(
-        collection_name=DENSE_COLLECTION,
+        collection_name=collection_name,
         query=vector,
         using=VECTOR_NAME,
         limit=limit,
@@ -160,6 +167,23 @@ def summarize_times(values: list[float]) -> dict:
     }
 
 
+def sequential_request_costs(
+    *,
+    word_ms: float,
+    code_ms: float,
+    embedding_ms: float,
+    dense_search_ms: float,
+    fusion_ms: float,
+) -> dict[str, float]:
+    """Estimate sequential request cost from per-query stage durations."""
+    return {
+        "word_bm25": word_ms,
+        "code_bm25": code_ms,
+        "dense": embedding_ms + dense_search_ms,
+        "hybrid": code_ms + embedding_ms + dense_search_ms + fusion_ms,
+    }
+
+
 def execute_benchmark(
     client: QdrantClient,
     embedder: JinaCodeEmbedder,
@@ -169,6 +193,8 @@ def execute_benchmark(
     model_revision: str,
     candidate_limit: int = CANDIDATE_LIMIT,
     rrf_k: int = RRF_K,
+    lexical_collection: str = LEXICAL_COLLECTION,
+    dense_collection: str = DENSE_COLLECTION,
 ) -> dict:
     """Run each query once per base retriever and cache results."""
     if candidate_limit < 10:
@@ -190,7 +216,12 @@ def execute_benchmark(
     if len(set(query_ids)) != len(query_ids):
         raise ValueError("Duplicate query IDs")
 
-    validate_collections(client, manifest["corpus_count"])
+    validate_collections(
+        client,
+        manifest["corpus_count"],
+        lexical_collection=lexical_collection,
+        dense_collection=dense_collection,
+    )
 
     runs = {name: [] for name in STRATEGIES}
     timings = {
@@ -201,6 +232,14 @@ def execute_benchmark(
         "h1_fusion": [],
     }
 
+    request_timings = {
+        "word_bm25": [],
+        "code_bm25": [],
+        "dense": [],
+        "hybrid": [],
+    }
+    per_query_timings = []
+
     started = time.perf_counter()
 
     for number, query in enumerate(queries, start=1):
@@ -209,23 +248,40 @@ def execute_benchmark(
 
         t0 = time.perf_counter()
         word_results = lexical_search(
-            client, text, strategy="word", limit=candidate_limit
+            client,
+            text,
+            strategy="word",
+            limit=candidate_limit,
+            collection_name=lexical_collection,
         )
-        timings["b1_word_search"].append((time.perf_counter() - t0) * 1000)
+        word_ms = (time.perf_counter() - t0) * 1000
+        timings["b1_word_search"].append(word_ms)
 
         t0 = time.perf_counter()
         code_results = lexical_search(
-            client, text, strategy="code", limit=candidate_limit
+            client,
+            text,
+            strategy="code",
+            limit=candidate_limit,
+            collection_name=lexical_collection,
         )
-        timings["b2_code_search"].append((time.perf_counter() - t0) * 1000)
+        code_ms = (time.perf_counter() - t0) * 1000
+        timings["b2_code_search"].append(code_ms)
 
         t0 = time.perf_counter()
         vector = embedder.encode([text], batch_size=1)[0]
-        timings["query_embedding"].append((time.perf_counter() - t0) * 1000)
+        embedding_ms = (time.perf_counter() - t0) * 1000
+        timings["query_embedding"].append(embedding_ms)
 
         t0 = time.perf_counter()
-        dense_results = dense_retrieve(client, vector.tolist(), limit=candidate_limit)
-        timings["b3_dense_search"].append((time.perf_counter() - t0) * 1000)
+        dense_results = dense_retrieve(
+            client,
+            vector.tolist(),
+            limit=candidate_limit,
+            collection_name=dense_collection,
+        )
+        dense_search_ms = (time.perf_counter() - t0) * 1000
+        timings["b3_dense_search"].append(dense_search_ms)
 
         t0 = time.perf_counter()
         hybrid_results = reciprocal_rank_fusion(
@@ -234,7 +290,32 @@ def execute_benchmark(
             k=rrf_k,
             limit=candidate_limit,
         )
-        timings["h1_fusion"].append((time.perf_counter() - t0) * 1000)
+        fusion_ms = (time.perf_counter() - t0) * 1000
+        timings["h1_fusion"].append(fusion_ms)
+
+        request_costs = sequential_request_costs(
+            word_ms=word_ms,
+            code_ms=code_ms,
+            embedding_ms=embedding_ms,
+            dense_search_ms=dense_search_ms,
+            fusion_ms=fusion_ms,
+        )
+        for name, duration in request_costs.items():
+            request_timings[name].append(duration)
+
+        per_query_timings.append(
+            {
+                "query_id": query_id,
+                "stages_ms": {
+                    "word_search": word_ms,
+                    "code_search": code_ms,
+                    "embedding": embedding_ms,
+                    "dense_search": dense_search_ms,
+                    "fusion": fusion_ms,
+                },
+                "estimated_requests_ms": request_costs,
+            }
+        )
 
         result_sets = {
             "b1_word": word_results,
@@ -276,6 +357,10 @@ def execute_benchmark(
         )
 
     timing_report = {name: summarize_times(values) for name, values in timings.items()}
+    request_timing_report = {
+        name: summarize_times(values) for name, values in request_timings.items()
+    }
+    write_jsonl(output_dir / "request_timings.jsonl", per_query_timings)
 
     metadata = {
         "created_at": datetime.now(UTC).isoformat(),
@@ -295,7 +380,13 @@ def execute_benchmark(
         "timing_unit": "milliseconds",
         "timing_method": "sequential client-observed execution",
         "timings": timing_report,
+        "request_timings": request_timing_report,
+        "request_timing_method": "sum of sequential per-query stage durations",
+        "request_timing_includes_model_loading": False,
         "total_execution_seconds": round(time.perf_counter() - started, 3),
+        "lexical_collection": lexical_collection,
+        "dense_collection": dense_collection,
+        "dataset_path": str(dataset_root),
     }
 
     (output_dir / "metadata.json").write_text(
@@ -306,6 +397,7 @@ def execute_benchmark(
     summary = {
         "metrics": reports,
         "timings": timing_report,
+        "request_timings": request_timing_report,
         "output_directory": str(output_dir),
     }
 
@@ -330,6 +422,14 @@ def main() -> None:
         choices=["auto", "cpu", "mps"],
         default="auto",
     )
+    parser.add_argument(
+        "--lexical-collection",
+        default=LEXICAL_COLLECTION,
+    )
+    parser.add_argument(
+        "--dense-collection",
+        default=DENSE_COLLECTION,
+    )
     args = parser.parse_args()
 
     if args.output.exists():
@@ -352,6 +452,8 @@ def main() -> None:
         model_revision=args.model_revision,
         candidate_limit=args.candidates,
         rrf_k=args.rrf_k,
+        lexical_collection=args.lexical_collection,
+        dense_collection=args.dense_collection,
     )
 
     print(json.dumps(summary["metrics"], indent=2))

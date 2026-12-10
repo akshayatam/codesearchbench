@@ -1,0 +1,45 @@
+{
+  "dataset": "datasets/processed/coir-python-codeonly-v2-10k",
+  "dense_weight": 1.0,
+  "exploratory": true,
+  "results": {
+    "rrf_lexical_0.00": {
+      "hit@1": 0.795,
+      "mrr@10": 0.851013888888889,
+      "ndcg@10": 0.8740863162030815,
+      "recall@10": 0.945
+    },
+    "rrf_lexical_0.10": {
+      "hit@1": 0.805,
+      "mrr@10": 0.8566170634920636,
+      "ndcg@10": 0.8793467571226398,
+      "recall@10": 0.95
+    },
+    "rrf_lexical_0.25": {
+      "hit@1": 0.8,
+      "mrr@10": 0.8475476190476191,
+      "ndcg@10": 0.8702133056592838,
+      "recall@10": 0.94
+    },
+    "rrf_lexical_0.50": {
+      "hit@1": 0.78,
+      "mrr@10": 0.8313095238095238,
+      "ndcg@10": 0.8585349654670238,
+      "recall@10": 0.945
+    },
+    "rrf_lexical_0.75": {
+      "hit@1": 0.76,
+      "mrr@10": 0.8159583333333333,
+      "ndcg@10": 0.8455422723992553,
+      "recall@10": 0.94
+    },
+    "rrf_lexical_1.00": {
+      "hit@1": 0.74,
+      "mrr@10": 0.8028928571428571,
+      "ndcg@10": 0.8354331168791744,
+      "recall@10": 0.94
+    }
+  },
+  "rrf_k": 60,
+  "source_run": "results/trials/codeonly-6c-002"
+}

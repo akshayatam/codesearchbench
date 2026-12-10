@@ -15,15 +15,18 @@ from codesearchbench.indexing.ids import point_id
 COLLECTION = "codesearchbench_lexical"
 
 
-def create_collection(client: QdrantClient) -> None:
-    """Create a payload-only collection with two BM25 indexes."""
-    if client.collection_exists(COLLECTION):
+def create_collection(
+    client: QdrantClient,
+    *,
+    collection_name: str = COLLECTION,
+) -> None:
+    if client.collection_exists(collection_name):
         raise ValueError(
-            f"{COLLECTION} already exists. Explicitly reset it before recreating."
+            f"{collection_name} already exists. Explicitly reset it before recreating."
         )
 
     client.create_collection(
-        collection_name=COLLECTION,
+        collection_name=collection_name,
         vectors_config={},
     )
 
@@ -32,7 +35,7 @@ def create_collection(client: QdrantClient) -> None:
         ("code_aware", models.TokenizerType.CODE),
     ):
         client.create_payload_index(
-            collection_name=COLLECTION,
+            collection_name=collection_name,
             field_name=field,
             field_schema=models.TextIndexParams(
                 type=models.TextIndexType.TEXT,
@@ -79,6 +82,7 @@ def index_corpus(
     client: QdrantClient,
     root: Path,
     batch_size: int = 100,
+    collection_name: str = COLLECTION,
 ) -> int:
     """Upload and verify all corpus documents."""
     manifest = verify_corpus(root)
@@ -90,7 +94,7 @@ def index_corpus(
         points = [make_point(document) for document in batch]
 
         client.upsert(
-            collection_name=COLLECTION,
+            collection_name=collection_name,
             points=points,
             wait=True,
         )
@@ -100,7 +104,7 @@ def index_corpus(
 
     print()
 
-    info = client.get_collection(COLLECTION)
+    info = client.get_collection(collection_name)
 
     if inserted != expected or info.points_count != expected:
         raise RuntimeError(

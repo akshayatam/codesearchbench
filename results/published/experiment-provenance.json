@@ -1,0 +1,509 @@
+{
+  "allocated_storage": {
+    "codesearchbench_dense": {
+      "allocated_kib": 70912,
+      "allocated_mib": 69.25
+    },
+    "codesearchbench_dense_codeonly": {
+      "allocated_kib": 70904,
+      "allocated_mib": 69.2421875
+    },
+    "codesearchbench_lexical": {
+      "allocated_kib": 51300,
+      "allocated_mib": 50.09765625
+    },
+    "codesearchbench_lexical_codeonly": {
+      "allocated_kib": 35164,
+      "allocated_mib": 34.33984375
+    }
+  },
+  "conditions": {
+    "codeonly": {
+      "dataset": "datasets/processed/coir-python-codeonly-v2-10k",
+      "metadata": {
+        "candidate_limit": 50,
+        "corpus_sha256": "977c7ab07ed606f2fb413fe4b65801afae3d0d56b856fde94e8e17fc3d4e2ec3",
+        "created_at": "2026-12-10T17:16:02.685341+00:00",
+        "dataset_path": "datasets/processed/coir-python-codeonly-v2-10k",
+        "dataset_revision": "25e0292562b7bee26dd9b2d83a03981795862c77",
+        "dense_collection": "codesearchbench_dense_codeonly",
+        "embedding_device": "mps",
+        "embedding_dimension": 768,
+        "lexical_collection": "codesearchbench_lexical_codeonly",
+        "model_name": "jinaai/jina-embeddings-v2-base-code",
+        "model_revision": "516f4baf13dec4ddddda8631e019b5737c8bc250",
+        "python_version": "3.14.8",
+        "qrels_sha256": "255096445fa447d30eaee624459fcd604a6cc38b492aeb03a537ff29bbea6446",
+        "query_count": 200,
+        "query_sha256": "3de7436da7c92dd7aeaf67cedcc0c098964ea7b652b2ab5a0493849a0de56f4f",
+        "rrf_k": 60,
+        "rrf_weights": {
+          "dense": 1.0,
+          "lexical": 1.0
+        },
+        "timing_method": "sequential client-observed execution",
+        "timing_unit": "milliseconds",
+        "timings": {
+          "b1_word_search": {
+            "mean_ms": 3.514,
+            "p50_ms": 3.249,
+            "p95_ms": 4.94
+          },
+          "b2_code_search": {
+            "mean_ms": 3.575,
+            "p50_ms": 3.437,
+            "p95_ms": 5.016
+          },
+          "b3_dense_search": {
+            "mean_ms": 5.104,
+            "p50_ms": 4.934,
+            "p95_ms": 6.179
+          },
+          "h1_fusion": {
+            "mean_ms": 0.134,
+            "p50_ms": 0.133,
+            "p95_ms": 0.156
+          },
+          "query_embedding": {
+            "mean_ms": 24.918,
+            "p50_ms": 21.761,
+            "p95_ms": 35.804
+          }
+        },
+        "total_execution_seconds": 7.808
+      },
+      "metadata_file_sha256": "b447431ac4054883af4bbb5b93538b4d08268c270357cb579c7ea3df89dd26e8",
+      "run": "results/trials/codeonly-6c-002",
+      "summary_file_sha256": "a7de8e5e9d0a6bef5ee54c0f84202d9b6353f2a338762882f503711dc4538f9c"
+    },
+    "original": {
+      "dataset": "datasets/processed/coir-python-text-to-code-10k",
+      "metadata": {
+        "candidate_limit": 50,
+        "corpus_sha256": "7ae250914296787851b5a7e8daf1002211a739fa538ca9c7b46ffa0fcecf781b",
+        "created_at": "2026-12-10T15:57:52.535418+00:00",
+        "dataset_revision": "25e0292562b7bee26dd9b2d83a03981795862c77",
+        "embedding_device": "mps",
+        "embedding_dimension": 768,
+        "model_name": "jinaai/jina-embeddings-v2-base-code",
+        "model_revision": "516f4baf13dec4ddddda8631e019b5737c8bc250",
+        "python_version": "3.14.8",
+        "qrels_sha256": "255096445fa447d30eaee624459fcd604a6cc38b492aeb03a537ff29bbea6446",
+        "query_count": 200,
+        "query_sha256": "3de7436da7c92dd7aeaf67cedcc0c098964ea7b652b2ab5a0493849a0de56f4f",
+        "rrf_k": 60,
+        "rrf_weights": {
+          "dense": 1.0,
+          "lexical": 1.0
+        },
+        "timing_method": "sequential client-observed execution",
+        "timing_unit": "milliseconds",
+        "timings": {
+          "b1_word_search": {
+            "mean_ms": 3.712,
+            "p50_ms": 3.567,
+            "p95_ms": 5.721
+          },
+          "b2_code_search": {
+            "mean_ms": 3.905,
+            "p50_ms": 3.555,
+            "p95_ms": 5.74
+          },
+          "b3_dense_search": {
+            "mean_ms": 4.973,
+            "p50_ms": 4.867,
+            "p95_ms": 6.101
+          },
+          "h1_fusion": {
+            "mean_ms": 0.133,
+            "p50_ms": 0.133,
+            "p95_ms": 0.146
+          },
+          "query_embedding": {
+            "mean_ms": 47.396,
+            "p50_ms": 21.896,
+            "p95_ms": 182.999
+          }
+        },
+        "total_execution_seconds": 12.411
+      },
+      "metadata_file_sha256": "e8d5a844024a0bd7d538faf28b546528d5d70f5ba0b56ac74b9f8835cb7ae117",
+      "run": "results/trials/baseline-6b-001",
+      "summary_file_sha256": "6d2a1369d6a72b3f7f36e34904b346b8b4a92ad63997dfda8f12a7b2df79863b"
+    }
+  },
+  "estimated_sequential_request_latency": {
+    "codeonly": {
+      "code_bm25": {
+        "mean_ms": 3.781,
+        "p50_ms": 3.469,
+        "p95_ms": 5.153
+      },
+      "dense": {
+        "mean_ms": 30.618,
+        "p50_ms": 27.074,
+        "p95_ms": 42.332
+      },
+      "hybrid": {
+        "mean_ms": 34.537,
+        "p50_ms": 30.737,
+        "p95_ms": 47.444
+      },
+      "word_bm25": {
+        "mean_ms": 3.655,
+        "p50_ms": 3.307,
+        "p95_ms": 5.46
+      }
+    },
+    "original": {
+      "code_bm25": {
+        "mean_ms": 4.135,
+        "p50_ms": 3.94,
+        "p95_ms": 6.016
+      },
+      "dense": {
+        "mean_ms": 31.015,
+        "p50_ms": 27.711,
+        "p95_ms": 42.004
+      },
+      "hybrid": {
+        "mean_ms": 35.287,
+        "p50_ms": 31.765,
+        "p95_ms": 48.28
+      },
+      "word_bm25": {
+        "mean_ms": 3.879,
+        "p50_ms": 3.461,
+        "p95_ms": 5.705
+      }
+    }
+  },
+  "index_inventory": [
+    {
+      "collection": "codesearchbench_lexical",
+      "config": {
+        "hnsw_config": {
+          "ef_construct": 100,
+          "full_scan_threshold": 10000,
+          "inline_storage": null,
+          "m": 16,
+          "max_indexing_threads": 0,
+          "memory": null,
+          "on_disk": false,
+          "payload_m": null
+        },
+        "metadata": null,
+        "optimizer_config": {
+          "default_segment_number": 0,
+          "deleted_threshold": 0.2,
+          "flush_interval_sec": 5,
+          "indexing_threshold": 10000,
+          "max_optimization_threads": null,
+          "max_segment_size": null,
+          "memmap_threshold": null,
+          "prevent_unoptimized": null,
+          "vacuum_min_vector_number": 1000
+        },
+        "params": {
+          "id_tracker": null,
+          "on_disk_payload": true,
+          "payload": null,
+          "read_fan_out_delay_ms": null,
+          "read_fan_out_factor": null,
+          "replication_factor": 1,
+          "shard_number": 1,
+          "sharding_method": null,
+          "sparse_vectors": null,
+          "vectors": {},
+          "write_consistency_factor": 1
+        },
+        "quantization_config": null,
+        "strict_mode_config": null,
+        "wal_config": {
+          "wal_capacity_mb": 32,
+          "wal_retain_closed": 1,
+          "wal_segments_ahead": 0
+        }
+      },
+      "indexed_vectors_count": 0,
+      "payload_schema": {
+        "code_aware": {
+          "data_type": "text",
+          "params": {
+            "ascii_folding": null,
+            "enable_hnsw": null,
+            "lowercase": true,
+            "max_token_len": null,
+            "memory": null,
+            "min_token_len": null,
+            "nested": null,
+            "on_disk": null,
+            "phrase_matching": null,
+            "scoring": {
+              "type": "bm25"
+            },
+            "stemmer": null,
+            "stopwords": null,
+            "tokenizer": "code",
+            "type": "text"
+          },
+          "points": 10000
+        },
+        "code_word": {
+          "data_type": "text",
+          "params": {
+            "ascii_folding": null,
+            "enable_hnsw": null,
+            "lowercase": true,
+            "max_token_len": null,
+            "memory": null,
+            "min_token_len": null,
+            "nested": null,
+            "on_disk": null,
+            "phrase_matching": null,
+            "scoring": {
+              "type": "bm25"
+            },
+            "stemmer": null,
+            "stopwords": null,
+            "tokenizer": "word",
+            "type": "text"
+          },
+          "points": 10000
+        }
+      },
+      "points_count": 10000,
+      "segments_count": 2,
+      "status": "green"
+    },
+    {
+      "collection": "codesearchbench_dense",
+      "config": {
+        "hnsw_config": {
+          "ef_construct": 100,
+          "full_scan_threshold": 10000,
+          "inline_storage": null,
+          "m": 16,
+          "max_indexing_threads": 0,
+          "memory": null,
+          "on_disk": false,
+          "payload_m": null
+        },
+        "metadata": null,
+        "optimizer_config": {
+          "default_segment_number": 0,
+          "deleted_threshold": 0.2,
+          "flush_interval_sec": 5,
+          "indexing_threshold": 10000,
+          "max_optimization_threads": null,
+          "max_segment_size": null,
+          "memmap_threshold": null,
+          "prevent_unoptimized": null,
+          "vacuum_min_vector_number": 1000
+        },
+        "params": {
+          "id_tracker": null,
+          "on_disk_payload": true,
+          "payload": null,
+          "read_fan_out_delay_ms": null,
+          "read_fan_out_factor": null,
+          "replication_factor": 1,
+          "shard_number": 1,
+          "sharding_method": null,
+          "sparse_vectors": null,
+          "vectors": {
+            "jina_code": {
+              "datatype": null,
+              "distance": "Cosine",
+              "hnsw_config": null,
+              "memory": null,
+              "multivector_config": null,
+              "on_disk": null,
+              "quantization_config": null,
+              "size": 768
+            }
+          },
+          "write_consistency_factor": 1
+        },
+        "quantization_config": null,
+        "strict_mode_config": null,
+        "wal_config": {
+          "wal_capacity_mb": 32,
+          "wal_retain_closed": 1,
+          "wal_segments_ahead": 0
+        }
+      },
+      "indexed_vectors_count": 6688,
+      "payload_schema": {},
+      "points_count": 10000,
+      "segments_count": 2,
+      "status": "green"
+    },
+    {
+      "collection": "codesearchbench_lexical_codeonly",
+      "config": {
+        "hnsw_config": {
+          "ef_construct": 100,
+          "full_scan_threshold": 10000,
+          "inline_storage": null,
+          "m": 16,
+          "max_indexing_threads": 0,
+          "memory": null,
+          "on_disk": false,
+          "payload_m": null
+        },
+        "metadata": null,
+        "optimizer_config": {
+          "default_segment_number": 0,
+          "deleted_threshold": 0.2,
+          "flush_interval_sec": 5,
+          "indexing_threshold": 10000,
+          "max_optimization_threads": null,
+          "max_segment_size": null,
+          "memmap_threshold": null,
+          "prevent_unoptimized": null,
+          "vacuum_min_vector_number": 1000
+        },
+        "params": {
+          "id_tracker": null,
+          "on_disk_payload": true,
+          "payload": null,
+          "read_fan_out_delay_ms": null,
+          "read_fan_out_factor": null,
+          "replication_factor": 1,
+          "shard_number": 1,
+          "sharding_method": null,
+          "sparse_vectors": null,
+          "vectors": {},
+          "write_consistency_factor": 1
+        },
+        "quantization_config": null,
+        "strict_mode_config": null,
+        "wal_config": {
+          "wal_capacity_mb": 32,
+          "wal_retain_closed": 1,
+          "wal_segments_ahead": 0
+        }
+      },
+      "indexed_vectors_count": 0,
+      "payload_schema": {
+        "code_aware": {
+          "data_type": "text",
+          "params": {
+            "ascii_folding": null,
+            "enable_hnsw": null,
+            "lowercase": true,
+            "max_token_len": null,
+            "memory": null,
+            "min_token_len": null,
+            "nested": null,
+            "on_disk": null,
+            "phrase_matching": null,
+            "scoring": {
+              "type": "bm25"
+            },
+            "stemmer": null,
+            "stopwords": null,
+            "tokenizer": "code",
+            "type": "text"
+          },
+          "points": 10000
+        },
+        "code_word": {
+          "data_type": "text",
+          "params": {
+            "ascii_folding": null,
+            "enable_hnsw": null,
+            "lowercase": true,
+            "max_token_len": null,
+            "memory": null,
+            "min_token_len": null,
+            "nested": null,
+            "on_disk": null,
+            "phrase_matching": null,
+            "scoring": {
+              "type": "bm25"
+            },
+            "stemmer": null,
+            "stopwords": null,
+            "tokenizer": "word",
+            "type": "text"
+          },
+          "points": 10000
+        }
+      },
+      "points_count": 10000,
+      "segments_count": 2,
+      "status": "green"
+    },
+    {
+      "collection": "codesearchbench_dense_codeonly",
+      "config": {
+        "hnsw_config": {
+          "ef_construct": 100,
+          "full_scan_threshold": 10000,
+          "inline_storage": null,
+          "m": 16,
+          "max_indexing_threads": 0,
+          "memory": null,
+          "on_disk": false,
+          "payload_m": null
+        },
+        "metadata": null,
+        "optimizer_config": {
+          "default_segment_number": 0,
+          "deleted_threshold": 0.2,
+          "flush_interval_sec": 5,
+          "indexing_threshold": 10000,
+          "max_optimization_threads": null,
+          "max_segment_size": null,
+          "memmap_threshold": null,
+          "prevent_unoptimized": null,
+          "vacuum_min_vector_number": 1000
+        },
+        "params": {
+          "id_tracker": null,
+          "on_disk_payload": true,
+          "payload": null,
+          "read_fan_out_delay_ms": null,
+          "read_fan_out_factor": null,
+          "replication_factor": 1,
+          "shard_number": 1,
+          "sharding_method": null,
+          "sparse_vectors": null,
+          "vectors": {
+            "jina_code": {
+              "datatype": null,
+              "distance": "Cosine",
+              "hnsw_config": null,
+              "memory": null,
+              "multivector_config": null,
+              "on_disk": null,
+              "quantization_config": null,
+              "size": 768
+            }
+          },
+          "write_consistency_factor": 1
+        },
+        "quantization_config": null,
+        "strict_mode_config": null,
+        "wal_config": {
+          "wal_capacity_mb": 32,
+          "wal_retain_closed": 1,
+          "wal_segments_ahead": 0
+        }
+      },
+      "indexed_vectors_count": 6696,
+      "payload_schema": {},
+      "points_count": 10000,
+      "segments_count": 2,
+      "status": "green"
+    }
+  ],
+  "latency_caution": "Stage-summed query costs, single instrumented run per condition; excludes model loading and explicit warmup/MPS synchronization.",
+  "original_collection_names_inferred": {
+    "dense": "codesearchbench_dense",
+    "lexical": "codesearchbench_lexical",
+    "reason": "Original baseline predates explicit collection-name metadata."
+  }
+}

@@ -20,12 +20,13 @@ VECTOR_NAME = "jina_code"
 def create_collection(
     client: QdrantClient,
     dimension: int,
+    collection_name: str = COLLECTION,
 ) -> None:
-    if client.collection_exists(COLLECTION):
-        raise ValueError(f"Collection already exists: {COLLECTION}")
+    if client.collection_exists(collection_name):
+        raise ValueError(f"Collection already exists: {collection_name}")
 
     client.create_collection(
-        collection_name=COLLECTION,
+        collection_name=collection_name,
         vectors_config={
             VECTOR_NAME: models.VectorParams(
                 size=dimension,
@@ -40,6 +41,7 @@ def index_corpus(
     embedder: JinaCodeEmbedder,
     root: Path,
     *,
+    collection_name: str = COLLECTION,
     batch_size: int = 8,
     limit: int | None = None,
 ) -> dict:
@@ -88,7 +90,7 @@ def index_corpus(
 
         t0 = time.perf_counter()
         client.upsert(
-            collection_name=COLLECTION,
+            collection_name=collection_name,
             points=points,
             wait=True,
         )
@@ -103,7 +105,7 @@ def index_corpus(
 
     print()
 
-    info = client.get_collection(COLLECTION)
+    info = client.get_collection(collection_name)
     if info.points_count != expected:
         raise RuntimeError(f"Expected {expected} points, found {info.points_count}")
 

@@ -1,0 +1,4 @@
+51300	/qdrant/storage/collections/codesearchbench_lexical
+70912	/qdrant/storage/collections/codesearchbench_dense
+35164	/qdrant/storage/collections/codesearchbench_lexical_codeonly
+70904	/qdrant/storage/collections/codesearchbench_dense_codeonly
