@@ -18,3 +18,15 @@ A likely explanation is the overlap between natural-language queries and the ori
 These results are specific to the reduced, reversed CoIR CodeSearchNet dataset. They are not official CoIR leaderboard scores, and they do not establish that hybrid retrieval is generally superior to BM25.
 
 Further experiments will examine query/document overlap and evaluate more challenging code-search queries before optimizing fusion settings.
+
+### Dataset Integrity Audit
+
+An audit of the initial 200 relevance-labeled query/document pairs found that all 200 query descriptions appeared within their associated source-code documents after text normalization. Of these, 198 were confirmed within parsed Python docstrings. Python AST parsing succeeded for 199 of the 200 implementations.
+
+This overlap explains the unusually high retrieval scores and limits the usefulness of the initial benchmark for comparing code-aware tokenization, dense embeddings, and hybrid retrieval.
+
+The baseline remains valid as a test of retrieval over documented code, but it should not be used to claim that any method is generally superior at retrieving implementations from behavioral descriptions.
+
+Nine queries produced at least one non-first-place result across the four methods. These cases showed complementary lexical and dense behavior, including examples where RRF demoted a correct rank-one result.
+
+The next experiment will preserve the original corpus and evaluate an additional code-only condition, removing docstrings and comments from indexed implementations while retaining the same query/document relevance relationships. This will provide a controlled measure of documentation dependence.
