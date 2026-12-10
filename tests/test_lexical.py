@@ -11,6 +11,25 @@ from codesearchbench.indexing.lexical import batches, make_point
 from codesearchbench.retrieval.lexical import search
 
 
+def test_search_uses_custom_collection():
+    client = Mock()
+    client.query_points.return_value.points = []
+
+    results = search(
+        client,
+        "retrieve paginated revision history",
+        strategy="code",
+        limit=10,
+        collection_name="codesearchbench_lexical_codeonly",
+    )
+
+    assert results == []
+    assert (
+        client.query_points.call_args.kwargs["collection_name"]
+        == "codesearchbench_lexical_codeonly"
+    )
+
+
 def test_point_ids_are_deterministic():
     first = point_id("q100035")
     second = point_id("q100035")

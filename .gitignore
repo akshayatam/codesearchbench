@@ -4,14 +4,30 @@ __pycache__/
 build/
 dist/
 wheels/
-*.egg-info
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Virtual environments
-.venv
+.venv/
+.env
+.env.*
+!.env.example
+
+# Local editor and OS files
+.DS_Store
+.idea/
+.vscode/
 
 # Downloaded and processed datasets
 /datasets/raw/
 /datasets/processed/
 
-# Generated benchmark results
+# Generated benchmark trials
 /results/trials/
+/results/performance/latency/
+
+# Local runtime data
+/qdrant_storage/

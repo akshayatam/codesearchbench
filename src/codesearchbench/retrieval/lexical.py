@@ -28,6 +28,7 @@ def search(
     query: str,
     strategy: Strategy = "code",
     limit: int = 10,
+    collection_name: str = COLLECTION,
 ) -> list[SearchResult]:
     """Search source code with the selected BM25 tokenizer."""
     if strategy not in FIELD_MAP:
@@ -40,7 +41,7 @@ def search(
         raise ValueError("Limit must be positive")
 
     response = client.query_points(
-        collection_name=COLLECTION,
+        collection_name=collection_name,
         query=models.TextQuery(text=query),
         using=FIELD_MAP[strategy],
         limit=limit,

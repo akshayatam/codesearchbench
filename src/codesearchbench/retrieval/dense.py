@@ -12,6 +12,7 @@ def search(
     embedder: JinaCodeEmbedder,
     query: str,
     limit: int = 10,
+    collection_name: str = COLLECTION,
 ) -> list[SearchResult]:
     if not query.strip():
         raise ValueError("Search query cannot be empty")
@@ -22,7 +23,7 @@ def search(
     vector = embedder.encode([query])[0]
 
     response = client.query_points(
-        collection_name=COLLECTION,
+        collection_name=collection_name,
         query=vector.tolist(),
         using=VECTOR_NAME,
         limit=limit,

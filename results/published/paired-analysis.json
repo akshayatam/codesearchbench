@@ -1,0 +1,29 @@
+{
+  "bootstrap_repetitions": 10000,
+  "caution": "Intervals assume query-level resampling; no independent held-out evaluation.",
+  "comparisons": {
+    "code_bm25_minus_word_bm25": {
+      "ci_95_percentile": [
+        0.012919550202118806,
+        0.06984712689653523
+      ],
+      "difference_ndcg_at_10": 0.039972838788428694,
+      "improved_queries": 21,
+      "unchanged_queries": 159,
+      "worsened_queries": 20
+    },
+    "dense_minus_equal_weight_rrf": {
+      "ci_95_percentile": [
+        0.006663027873885164,
+        0.07103859415439097
+      ],
+      "difference_ndcg_at_10": 0.03865319932390725,
+      "improved_queries": 34,
+      "unchanged_queries": 151,
+      "worsened_queries": 15
+    }
+  },
+  "metric": "nDCG@10",
+  "resampling_unit": "query ID",
+  "seed": 42
+}

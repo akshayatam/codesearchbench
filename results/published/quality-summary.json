@@ -1,0 +1,59 @@
+{
+  "benchmark": "CodeSearchBench reversed CoIR CodeSearchNet Python text-to-code",
+  "note": "This is a custom inverted CoIR benchmark, not an official leaderboard result.",
+  "query_count": 200,
+  "results": {
+    "codeonly": {
+      "b1_word": {
+        "hit@1": 0.52,
+        "mrr@10": 0.5903472222222222,
+        "ndcg@10": 0.6260078199951796,
+        "recall@10": 0.74
+      },
+      "b2_code": {
+        "hit@1": 0.58,
+        "mrr@10": 0.6377480158730159,
+        "ndcg@10": 0.6659806587836085,
+        "recall@10": 0.755
+      },
+      "b3_dense": {
+        "hit@1": 0.795,
+        "mrr@10": 0.851013888888889,
+        "ndcg@10": 0.8740863162030815,
+        "recall@10": 0.945
+      },
+      "h1_rrf": {
+        "hit@1": 0.74,
+        "mrr@10": 0.8028928571428571,
+        "ndcg@10": 0.8354331168791744,
+        "recall@10": 0.94
+      }
+    },
+    "original": {
+      "b1_word": {
+        "hit@1": 0.985,
+        "mrr@10": 0.990625,
+        "ndcg@10": 0.9928866219196432,
+        "recall@10": 1.0
+      },
+      "b2_code": {
+        "hit@1": 0.975,
+        "mrr@10": 0.9855555555555555,
+        "ndcg@10": 0.9891237450497491,
+        "recall@10": 1.0
+      },
+      "b3_dense": {
+        "hit@1": 0.98,
+        "mrr@10": 0.9816666666666667,
+        "ndcg@10": 0.9825,
+        "recall@10": 0.985
+      },
+      "h1_rrf": {
+        "hit@1": 0.99,
+        "mrr@10": 0.99375,
+        "ndcg@10": 0.9953080315582242,
+        "recall@10": 1.0
+      }
+    }
+  }
+}

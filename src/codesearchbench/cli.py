@@ -2,6 +2,7 @@
 
 import argparse
 import math
+from pathlib import Path
 
 from qdrant_client import QdrantClient
 
@@ -17,7 +18,9 @@ from codesearchbench.indexing.dense import (
     index_corpus as index_dense_corpus,
 )
 from codesearchbench.indexing.lexical import (
-    COLLECTION,
+    COLLECTION as LEXICAL_COLLECTION,
+)
+from codesearchbench.indexing.lexical import (
     create_collection,
     index_corpus,
 )
@@ -54,6 +57,8 @@ def main() -> None:
         type=int,
         default=100,
     )
+    index_parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    index_parser.add_argument("--collection", default=LEXICAL_COLLECTION)
 
     search_parser = commands.add_parser("search")
     search_parser.add_argument("query")
@@ -70,6 +75,8 @@ def main() -> None:
     dense_index.add_argument("--limit", type=int, default=None)
     dense_index.add_argument("--device", choices=["auto", "cpu", "mps"], default="auto")
     dense_index.add_argument("--model-revision", required=True)
+    dense_index.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    dense_index.add_argument("--collection", default=DENSE_COLLECTION)
 
     dense_search_parser = commands.add_parser("search-dense")
     dense_search_parser.add_argument("query")
@@ -100,20 +107,25 @@ def main() -> None:
     client = QdrantClient(url=args.url, timeout=60)
 
     if args.command == "index":
-        exists = client.collection_exists(COLLECTION)
+        exists = client.collection_exists(args.collection)
 
         if exists and not args.reset:
-            parser.error(f"{COLLECTION} already exists. Pass --reset to rebuild it.")
+            parser.error(
+                f"{args.collection} already exists. Pass --reset to rebuild it."
+            )
 
         if exists:
-            client.delete_collection(COLLECTION)
+            client.delete_collection(args.collection)
 
-        create_collection(client)
+        create_collection(
+            client,
+            collection_name=args.collection,
+        )
 
         count = index_corpus(
             client,
-            DEFAULT_DATASET,
-            batch_size=args.batch_size,
+            root=args.dataset,
+            collection_name=args.collection,
         )
 
         print(f"Indexed {count:,} documents.")
@@ -138,12 +150,11 @@ def main() -> None:
             )
 
     elif args.command == "index-dense":
-        # Refuse to destroy an existing index without --reset.
-        exists = client.collection_exists(DENSE_COLLECTION)
+        exists = client.collection_exists(args.collection)
 
         if exists and not args.reset:
             parser.error(
-                f"{DENSE_COLLECTION} already exists. Pass --reset to rebuild it."
+                f"{args.collection} already exists. Pass --reset to rebuild it."
             )
 
         embedder = JinaCodeEmbedder.load(
@@ -152,16 +163,21 @@ def main() -> None:
         )
 
         if exists:
-            client.delete_collection(DENSE_COLLECTION)
+            client.delete_collection(args.collection)
 
-        create_dense_collection(client, embedder.dimension)
+        create_dense_collection(
+            client,
+            dimension=embedder.dimension,
+            collection_name=args.collection,
+        )
 
         statistics = index_dense_corpus(
             client,
             embedder,
-            DEFAULT_DATASET,
+            root=args.dataset,
             batch_size=args.batch_size,
             limit=args.limit,
+            collection_name=args.collection,
         )
 
         import json
